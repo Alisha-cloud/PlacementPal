@@ -1,6 +1,7 @@
 import { NavLink } from 'react-router-dom';
 import { Ticket, CalendarClock, LineChart, Scale, LogOut } from 'lucide-react';
 import { useAuth } from '../lib/auth.jsx';
+import { useData } from '../lib/data.jsx';
 
 const STAGE_STYLE = {
   wishlist: { bg: 'bg-rule/40', fg: 'text-ink-soft' },
@@ -78,6 +79,7 @@ const NAV = [
 
 export function Shell({ children }) {
   const { user, logout } = useAuth();
+  const { toast } = useData();
   return (
     <div className="min-h-dvh bg-paper">
       <header className="border-b border-rule bg-sheet">
@@ -120,6 +122,21 @@ export function Shell({ children }) {
         ) : null}
       </header>
       <main className="mx-auto max-w-5xl px-4 py-6">{children}</main>
+      <div
+        role="status"
+        aria-live="polite"
+        aria-atomic="true"
+        className="pointer-events-none fixed bottom-4 left-1/2 z-60 -translate-x-1/2"
+      >
+        {toast ? (
+          <div
+            key={toast.id}
+            className="sheet-enter whitespace-nowrap rounded bg-ink px-4 py-2 text-sm font-medium text-paper shadow-md"
+          >
+            {toast.message}
+          </div>
+        ) : null}
+      </div>
     </div>
   );
 }
